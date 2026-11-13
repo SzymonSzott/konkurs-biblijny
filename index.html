@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z Dobrą Nowiną przez życie — test</title>
+
+<!-- ============================================================
+     Statystyki odwiedzin (GoatCounter): bez ciasteczek, bez zapisu
+     adresów IP, nic nie wyświetla się użytkownikowi.
+     Puste GC_KOD = zliczanie wyłączone, strona działa normalnie.
+     ============================================================ -->
+<script>
+const GC_KOD = 'szymonszott';
+if(GC_KOD){
+  const gs = document.createElement('script');
+  gs.async = true;
+  gs.src = 'https://gc.zgo.at/count.js';
+  gs.setAttribute('data-goatcounter', 'https://'+GC_KOD+'.goatcounter.com/count');
+  document.head.appendChild(gs);
+}
+function stat(sciezka, tytul){
+  try{
+    if(window.goatcounter && typeof window.goatcounter.count === 'function')
+      window.goatcounter.count({path:sciezka, title:tytul, event:true});
+  }catch(e){}
+}
+</script>
+
+<style>
+:root{
+  --bg:#f7f5fb; --card:#ffffff; --ink:#1e1a29; --muted:#665f78; --line:#e2dcec;
+  --accent:#6a3fa3; --accent-soft:#efe8f8; --good:#1f7a4d; --good-bg:#e4f3ea;
+  --bad:#a52f3c; --bad-bg:#fbe8ea; --warn:#8a6100; --warn-bg:#fdf1d8;
+  --tem:#9a3f86; --tem-bg:#f8e7f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15121c; --card:#1e1a28; --ink:#ebe6f3; --muted:#a69db8; --line:#332c42;
+    --accent:#b493e6; --accent-soft:#2a2238; --good:#78c99b; --good-bg:#1c2f23;
+    --bad:#e88f9a; --bad-bg:#332023; --warn:#e0b969; --warn-bg:#302713;
+    --tem:#e39acd; --tem-bg:#33202e;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:24px 18px 80px}
+h1{font-size:1.5rem;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:1.1rem;margin:0 0 12px}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:600;font-size:.95rem;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+  background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9rem;user-select:none}
+.chip:hover{border-color:var(--accent)}
+.chip input{accent-color:var(--accent);margin:0}
+.chip.on{background:var(--accent-soft);border-color:var(--accent)}
+.count{color:var(--muted);font-size:.82rem}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);padding:10px 18px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) button.primary{color:#1a1424} }
+button.primary:hover{filter:brightness(1.08)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.bar > i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--muted);margin-bottom:18px}
+.meta .clock{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.meta .clock.low{color:var(--bad)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;
+  border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tag.tem{background:var(--tem-bg);color:var(--tem)}
+.tag.ref{background:transparent;color:var(--muted);border:1px solid var(--line);text-transform:none;letter-spacing:0}
+.q{font-weight:600;margin:0 0 14px;font-size:1.04rem}
+.q .pf{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-bottom:6px}
+.answers{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.answers.pf{flex-direction:row}
+.answers.pf .ans{flex:1}
+.ans{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);
+  border-radius:10px;padding:11px 13px;cursor:pointer;background:var(--card)}
+.ans:hover{border-color:var(--accent)}
+.ans input{accent-color:var(--accent);margin:3px 0 0;flex:none}
+.ans .ltr{font-weight:700;flex:none;color:var(--muted);min-width:1.1em}
+.ans.sel{background:var(--accent-soft);border-color:var(--accent)}
+.ans.ok{background:var(--good-bg);border-color:var(--good)}
+.ans.no{background:var(--bad-bg);border-color:var(--bad)}
+.ans.locked{cursor:default}
+.fb{border-radius:9px;padding:12px 14px;font-size:.93rem;margin-bottom:16px}
+.fb.ok{background:var(--good-bg);color:var(--good)}
+.fb.no{background:var(--bad-bg);color:var(--bad)}
+.fb b{display:block;margin-bottom:3px}
+.fb .why{color:var(--ink);opacity:.85;margin-top:6px;display:block}
+.score{font-size:3rem;font-weight:700;letter-spacing:-.02em;line-height:1;margin:0 0 4px}
+.score small{font-size:1rem;font-weight:400;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-bottom:8px}
+td,th{text-align:left;padding:7px 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.82rem}
+td:last-child,th:last-child{text-align:right}
+.miss{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:.9rem}
+.miss p{margin:0 0 4px}
+.miss .yours{color:var(--bad)}
+.miss .right{color:var(--good)}
+.miss .lnk{font-size:.85rem;color:var(--muted)}
+.scope{columns:2 220px;column-gap:24px;font-size:.86rem;margin:0;padding-left:18px;color:var(--muted)}
+.scope li{break-inside:avoid}
+a{color:var(--accent)}
+.hide{display:none}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ EKRAN STARTOWY ============ -->
+<section id="setup">
+  <h1>Z Dobrą Nowiną przez życie – przypowieści ewangeliczne</h1>
+  <p class="sub">Biblijny Konkurs Tematyczny 2026/2027 · trening przed etapem szkolnym (18 listopada 2026, 60 minut) · <span id="cAll"></span> zadań · pytania i odpowiedzi w losowej kolejności</p>
+
+  <div class="card">
+    <fieldset>
+      <legend>Tematy</legend>
+      <div class="opts" id="fTem"></div>
+      <div class="row" style="margin-top:10px"><button id="temAll" style="padding:5px 12px;font-size:.85rem">zaznacz wszystkie</button><button id="temNone" style="padding:5px 12px;font-size:.85rem">odznacz wszystkie</button></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Rodzaj zadań</legend>
+      <div class="opts" id="fRodz"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Liczba pytań</legend>
+      <div class="opts" id="fIle"></div>
+      <p class="count">Na etapie szkolnym w latach 2024/2025 i 2025/2026 było 40 punktów do zdobycia w 60 minut.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tryb</legend>
+      <div class="opts" id="fTryb"></div>
+      <div class="opts" id="fCzas" style="margin-top:8px"></div>
+    </fieldset>
+
+    <div class="row">
+      <button class="primary" id="start">Rozpocznij test</button>
+      <span class="count" id="cWybor"></span>
+    </div>
+    <p class="note">Tak jak w arkuszach z poprzednich lat: w każdym zadaniu poprawna jest <b>tylko jedna</b> odpowiedź (1 pkt), a w zadaniach „prawda / fałsz” każde zdanie ocenia się osobno (1 pkt).</p>
+  </div>
+
+  <details class="card" style="padding:14px 20px">
+    <summary style="cursor:pointer;font-weight:600">Zakres etapu szkolnego: 43 przypowieści (Biblia Tysiąclecia, wyd. V)</summary>
+    <p class="count" style="margin:10px 0 6px"><b>Ewangelia wg św. Mateusza</b></p>
+    <ol class="scope">
+      <li>O budowie domu (7,24-27)</li><li>O siewcy z wyjaśnieniem (13,1-23)</li><li>O chwaście z wyjaśnieniem (13,24-30.36-43)</li><li>O ziarnku gorczycy i zaczynie (13,31-35)</li><li>O skarbie i perle (13,44-46)</li><li>O sieci (13,47-52)</li><li>O zabłąkanej owcy (18,12-14)</li><li>O nielitościwym dłużniku (18,23-35)</li><li>O robotnikach w winnicy (20,1-16)</li><li>O dwóch synach (21,28-32)</li><li>O przewrotnych rolnikach (21,33-46)</li><li>O uczcie królewskiej (22,1-14)</li><li>O wiernym i niewiernym słudze (24,45-51)</li><li>O pannach roztropnych i nierozsądnych (25,1-13)</li><li>O talentach (25,14-30)</li><li>O Sądzie Ostatecznym (25,31-46)</li>
+    </ol>
+    <p class="count" style="margin:10px 0 6px"><b>Ewangelia wg św. Marka</b></p>
+    <ol class="scope">
+      <li>O siewcy z wyjaśnieniem (4,1-20)</li><li>O lampie (4,21-23)</li><li>O mierze (4,24-25)</li><li>O zasiewie (4,26-29)</li><li>O ziarnku gorczycy (4,30-32)</li><li>O przewrotnych rolnikach (12,1-12)</li>
+    </ol>
+    <p class="count" style="margin:10px 0 6px"><b>Ewangelia wg św. Łukasza</b></p>
+    <ol class="scope">
+      <li>O łatach i winie w bukłakach (5,36-39)</li><li>O budowie domu (6,46-49)</li><li>O wierzycielu i dłużnikach (7,41-43)</li><li>O siewcy z wyjaśnieniem (8,4-15)</li><li>O miłosiernym Samarytaninie (10,30-37)</li><li>O natrętnym przyjacielu (11,5-8)</li><li>O bogatym głupcu (12,13-21)</li><li>O słudze wiernym i niewiernym (12,35-48)</li><li>O nieurodzajnym drzewie figowym (13,6-9)</li><li>O ziarnku gorczycy i zaczynie (13,18-21)</li><li>O miejscach na uczcie (14,7-11)</li><li>O uczcie (14,15-24)</li><li>O zaginionej owcy (15,1-7)</li><li>O zgubionej drachmie (15,8-10)</li><li>O synu marnotrawnym (15,11-32)</li><li>O obrotnym rządcy (16,1-8)</li><li>O bogaczu i ubogim Łazarzu (16,19-31)</li><li>O sędzim i wdowie (18,1-8)</li><li>O faryzeuszu i celniku (18,9-14)</li><li>O minach (19,11-27)</li><li>O przewrotnych rolnikach (20,9-19)</li>
+    </ol>
+    <p class="count" style="margin:10px 0 0">Na etapie rejonowym dochodzą przypisy i Słownik z Biblii Tysiąclecia, J 10,1-21 i J 15,1-11 oraz lektura: A. Jankowski OSB, <i>Królestwo Boże w przypowieściach</i>, s. 7-40.</p>
+  </details>
+</section>
+
+<!-- ============ EKRAN TESTU ============ -->
+<section id="quiz" class="hide">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="meta"><span id="mPoz"></span><span id="mZegar" class="clock"></span><span id="mWynik"></span></div>
+
+  <div class="card">
+    <div class="tags" id="qTags"></div>
+    <p class="q" id="qText"></p>
+    <div class="answers" id="qAns"></div>
+    <div id="qFb"></div>
+    <div class="row">
+      <button class="primary" id="check">Sprawdź</button>
+      <button class="primary hide" id="next">Dalej</button>
+      <button id="quit">Przerwij</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EKRAN WYNIKU ============ -->
+<section id="result" class="hide">
+  <div class="card">
+    <p class="score" id="rScore"></p>
+    <p class="sub" id="rNote"></p>
+    <table id="rTable"></table>
+    <div class="row" style="margin-top:16px">
+      <button class="primary" id="again">Nowy test</button>
+      <button id="redo" class="hide">Powtórz błędne</button>
+    </div>
+  </div>
+  <div class="card hide" id="rMiss">
+    <h2>Zadania z błędną odpowiedzią</h2>
+    <div id="rMissList"></div>
+  </div>
+</section>
+
+<p class="note"><b>Zadania ćwiczeniowe</b> ułożono na podstawie
+<a href="https://kuratorium.krakow.pl/wp-content/uploads/2026/07/zakres-wiedzy-i-umiejetnosci-oraz-wykaz-literatury.pdf" target="_blank" rel="noopener">zakresu wiedzy i umiejętności 2026/2027</a>,
+w stylu arkuszy etapu szkolnego z lat
+<a href="https://kuratorium.krakow.pl/wp-content/uploads/2024/07/etap-szkolny-zadania-7.pdf" target="_blank" rel="noopener">2024/2025</a> i
+<a href="https://kuratorium.krakow.pl/wp-content/uploads/2025/08/z-dobra-nowina-arkusz-z-pytaniami-etap-szkolny.pdf" target="_blank" rel="noopener">2025/2026</a>.
+Nie są to oficjalne zadania konkursowe. W razie wątpliwości rozstrzyga tekst <i>Pisma Świętego Starego i Nowego Testamentu – Biblii Tysiąclecia</i> (wyd. V, wersja drukowana).
+Strona konkursu: <a href="https://kuratorium.krakow.pl/biblijny-konkurs-tematyczny-z-dobra-nowina-przez-zycie-przypowiesci-ewangeliczne-dla-uczniow-szkol-podstawowych-wojewodztwa-malopolskiego-w-roku-szkolnym-2026-2027/" target="_blank" rel="noopener">Kuratorium Oświaty w Krakowie</a>.</p>
+
+</div>
+
+<script src="dane-szkolny.js"></script>
+<script>
+const DB = D_SZKOLNY;
+const TEMATY = {
+  1:'Ewangelia wg św. Mateusza',
+  2:'Ewangelia wg św. Marka',
+  3:'Ewangelia wg św. Łukasza',
+  4:'Przegląd, porównania, słownictwo',
+  5:'Ewangelia wg św. Jana (etap rejonowy)'
+};
+const RODZAJE = {abcd:'Wybór jednej odpowiedzi (a–d)', pf:'Prawda / fałsz'};
+const LTR = 'abcdefgh'.split('');
+const PF = ['prawda','fałsz'];
+const NA_PYTANIE = 90;   // sekundy na zadanie w trybie z limitem: 40 zadań = 60 minut
+function tematNazwa(t){ return TEMATY[t]; }
+function rodzaj(q){ return q.pf ? 'pf' : 'abcd'; }
+
+const state = {
+  tem:{1:true,2:true,3:true,4:true,5:false},
+  rodz:{abcd:true, pf:true},
+  ile:20,
+  tryb:'nat',          // 'nat' = sprawdzanie od razu, 'koniec' = wynik na końcu
+  czas:false,          // limit czasu: 90 s na zadanie
+  pula:[], i:0, odp:[], sprawdzone:false, koniec:0, zegar:null
+};
+
+/* ---------- budowa filtrów ---------- */
+function chip(box, val, label, group, type){
+  const id = group+'_'+val;
+  const l = document.createElement('label');
+  l.className = 'chip'; l.dataset.val = val;
+  l.innerHTML = `<input type="${type}" name="${group}" id="${id}"><span>${label}</span>`;
+  box.appendChild(l);
+  return l.querySelector('input');
+}
+function buildFilters(){
+  const tb0 = document.getElementById('fTem');
+  Object.keys(TEMATY).forEach(v=>{
+    const i = chip(tb0, v, `${TEMATY[v]} <span class="count" id="cnt_${v}"></span>`, 'tem', 'checkbox');
+    i.checked = state.tem[v];
+    i.onchange = ()=>{ state.tem[v]=i.checked; refresh(); };
+  });
+  const setAll = val => {
+    Object.keys(state.tem).forEach(k=>{ state.tem[k]=val; document.getElementById('tem_'+k).checked=val; });
+    refresh();
+  };
+  document.getElementById('temAll').onclick = ()=>setAll(true);
+  document.getElementById('temNone').onclick = ()=>setAll(false);
+
+  const rb = document.getElementById('fRodz');
+  Object.keys(RODZAJE).forEach(v=>{
+    const n = DB.filter(q=>rodzaj(q)===v).length;
+    const i = chip(rb, v, `${RODZAJE[v]} <span class="count">(${n})</span>`, 'rodz', 'checkbox');
+    i.checked = state.rodz[v];
+    i.onchange = ()=>{ state.rodz[v]=i.checked; refresh(); };
+  });
+
+  const ib = document.getElementById('fIle');
+  [10,20,40,0].forEach(v=>{
+    const i = chip(ib, v, v===0?'wszystkie':(v===40?'40 (jak na konkursie)':v), 'ile', 'radio');
+    i.checked = state.ile===v;
+    i.onchange = ()=>{ state.ile=v; refresh(); };
+  });
+  const tb = document.getElementById('fTryb');
+  [['nat','Sprawdzaj po każdym pytaniu'],['koniec','Wynik dopiero na końcu']].forEach(([v,t])=>{
+    const i = chip(tb, v, t, 'tryb', 'radio');
+    i.checked = state.tryb===v;
+    i.onchange = ()=>{ state.tryb=v; refresh(); };
+  });
+  const cz = chip(document.getElementById('fCzas'), 'tak', 'Limit czasu (1,5 min na zadanie, 40 zadań = 60 min)', 'czas', 'checkbox');
+  cz.onchange = ()=>{ state.czas=cz.checked; refresh(); };
+
+  document.getElementById('cAll').textContent = DB.length;
+  refresh();
+}
+function matching(){
+  return DB.filter(q => state.tem[q.t] && state.rodz[rodzaj(q)]);
+}
+function refresh(){
+  Object.keys(TEMATY).forEach(v=>{
+    const n = DB.filter(q=>q.t==v && state.rodz[rodzaj(q)]).length;
+    document.getElementById('cnt_'+v).textContent = `(${n})`;
+  });
+  document.querySelectorAll('.chip').forEach(l=>{
+    l.classList.toggle('on', l.querySelector('input').checked);
+  });
+  const n = matching().length, w = state.ile===0 ? n : Math.min(state.ile, n);
+  document.getElementById('cWybor').textContent =
+    n===0 ? 'Wybierz co najmniej jeden temat i rodzaj zadań' :
+    `w puli: ${n} · w teście: ${w}` + (state.czas ? ` · czas: ${fmtCzas(w*NA_PYTANIE)}` : '');
+  document.getElementById('start').disabled = n===0;
+}
+
+/* ---------- losowanie ---------- */
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function prepare(q){
+  if(q.pf) return {ref:q, opcje:PF.slice(), poprawna:q.c[0]};
+  const idx = shuffle(q.o.map((_,i)=>i));
+  return {ref:q, opcje:idx.map(i=>q.o[i]), poprawna:idx.indexOf(q.c[0])};
+}
+
+/* ---------- zegar ---------- */
+function fmtCzas(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function tick(){
+  const el = document.getElementById('mZegar');
+  if(!state.czas){ el.textContent=''; return; }
+  const zostalo = (state.koniec - Date.now())/1000;
+  el.textContent = '⏱ ' + fmtCzas(zostalo);
+  el.classList.toggle('low', zostalo < 600);
+  if(zostalo <= 0){ stopZegar(); finish(true); }
+}
+function stopZegar(){ if(state.zegar){ clearInterval(state.zegar); state.zegar=null; } }
+
+/* ---------- test ---------- */
+function startQuiz(list){
+  state.pula = list.map(prepare);
+  state.i = 0; state.odp = []; state.sprawdzone = false;
+  stopZegar();
+  if(state.czas){
+    state.koniec = Date.now() + state.pula.length*NA_PYTANIE*1000;
+    state.zegar = setInterval(tick, 1000);
+  }
+  tick();
+  show('quiz'); render();
+}
+function show(id){
+  ['setup','quiz','result'].forEach(s=>document.getElementById(s).classList.toggle('hide', s!==id));
+  window.scrollTo(0,0);
+}
+function render(){
+  const item = state.pula[state.i], q = item.ref;
+  document.getElementById('prog').style.width = (state.i/state.pula.length*100)+'%';
+  document.getElementById('mPoz').textContent = `Pytanie ${state.i+1} z ${state.pula.length}`;
+  const pkt = state.odp.filter(o=>o.ok).length;
+  document.getElementById('mWynik').textContent = state.tryb==='nat' ? `${pkt} pkt` : '';
+
+  document.getElementById('qTags').innerHTML =
+    `<span class="tag">${tematNazwa(q.t)}</span>`+
+    (q.pf ? `<span class="tag tem">prawda / fałsz</span>` : '')+
+    `<span class="tag ref" id="qRef" style="display:none">${q.r}</span>`;
+
+  const qt = document.getElementById('qText');
+  qt.innerHTML = q.pf
+    ? `<span class="pf">Oceń, czy zdanie jest prawdziwe, czy fałszywe:</span>${esc(q.q)}`
+    : esc(q.q);
+
+  const box = document.getElementById('qAns');
+  box.className = 'answers' + (q.pf ? ' pf' : '');
+  box.innerHTML = '';
+  item.opcje.forEach((txt,i)=>{
+    const l = document.createElement('label');
+    l.className = 'ans'; l.dataset.i = i;
+    l.innerHTML = `<input type="radio" name="odp" value="${i}">`+
+      (q.pf ? '' : `<span class="ltr">${LTR[i]})</span>`)+`<span>${esc(txt)}</span>`;
+    l.querySelector('input').onchange = ()=>{
+      box.querySelectorAll('.ans').forEach(a=>a.classList.toggle('sel', a.querySelector('input').checked));
+    };
+    box.appendChild(l);
+  });
+
+  document.getElementById('qFb').innerHTML = '';
+  document.getElementById('check').classList.remove('hide');
+  document.getElementById('next').classList.add('hide');
+  state.sprawdzone = false;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function selected(){
+  const i = document.querySelector('#qAns input:checked');
+  return i ? +i.value : -1;
+}
+function checkAnswer(){
+  const item = state.pula[state.i], sel = selected();
+  const ok = sel === item.poprawna;
+  state.odp.push({item, sel, ok});
+
+  if(state.tryb==='nat'){
+    document.querySelectorAll('#qAns .ans').forEach(l=>{
+      const i = +l.dataset.i;
+      l.classList.add('locked'); l.classList.remove('sel');
+      l.querySelector('input').disabled = true;
+      if(i===item.poprawna) l.classList.add('ok');
+      else if(i===sel) l.classList.add('no');
+    });
+    document.getElementById('qRef').style.display = '';
+    const popr = item.ref.pf ? item.opcje[item.poprawna] : LTR[item.poprawna]+')';
+    document.getElementById('qFb').innerHTML =
+      `<div class="fb ${ok?'ok':'no'}"><b>${ok?'✓ Dobrze':(sel<0?'✗ Brak odpowiedzi':'✗ Źle')}</b>`+
+      `Poprawna odpowiedź: <b style="display:inline">${popr}</b> · ${item.ref.r}`+
+      (item.ref.x ? `<span class="why">${esc(item.ref.x)}</span>` : '')+
+      `</div>`;
+    document.getElementById('check').classList.add('hide');
+    document.getElementById('next').classList.remove('hide');
+    document.getElementById('next').textContent =
+      state.i+1 < state.pula.length ? 'Dalej' : 'Zobacz wynik';
+    state.sprawdzone = true;
+  } else {
+    nextQ();
+  }
+}
+function nextQ(){
+  if(state.i+1 < state.pula.length){ state.i++; render(); window.scrollTo(0,0); }
+  else finish();
+}
+
+/* ---------- wynik ---------- */
+function finish(poCzasie){
+  stopZegar();
+  // przy upływie czasu pozostałe zadania liczą się jako bez odpowiedzi
+  if(poCzasie){
+    for(let k=state.odp.length; k<state.pula.length; k++)
+      state.odp.push({item:state.pula[k], sel:-1, ok:false});
+  }
+  const total = state.odp.length, pkt = state.odp.filter(o=>o.ok).length;
+  const proc = Math.round(pkt/total*100);
+  document.getElementById('rScore').innerHTML = `${pkt} / ${total} <small>= ${proc}%</small>`;
+  document.getElementById('rNote').textContent =
+    (poCzasie ? 'Koniec czasu. ' : '') +
+    (pkt/total>=0.75 ? 'Powyżej progu: ' : 'Poniżej progu: ') +
+    'do etapu rejonowego kwalifikuje min. 75% punktów możliwych do uzyskania (regulamin 2026/2027; przy 40 pkt to 30 pkt).';
+
+  const grupy = {};
+  state.odp.forEach(o=>{
+    const t = o.item.ref.t;
+    grupy[t] = grupy[t] || {n:0, ok:0};
+    grupy[t].n++; if(o.ok) grupy[t].ok++;
+  });
+  let html = '<tr><th>Temat</th><th>Wynik</th></tr>';
+  Object.keys(grupy).sort((a,b)=>a-b).forEach(t=>{
+    const g = grupy[t];
+    html += `<tr><td>${tematNazwa(t)}</td><td>${g.ok} / ${g.n} (${Math.round(g.ok/g.n*100)}%)</td></tr>`;
+  });
+  document.getElementById('rTable').innerHTML = html;
+
+  const zle = state.odp.filter(o=>!o.ok);
+  document.getElementById('redo').classList.toggle('hide', zle.length===0);
+  document.getElementById('rMiss').classList.toggle('hide', zle.length===0);
+  document.getElementById('rMissList').innerHTML = zle.map(o=>{
+    const q = o.item.ref;
+    return `<div class="miss">
+      <p><b>${q.pf ? 'Prawda czy fałsz: ' : ''}${esc(q.q)}</b></p>
+      <p class="yours">Twoja odpowiedź: ${o.sel>=0 ? esc(o.item.opcje[o.sel]) : '(brak)'}</p>
+      <p class="right">Poprawnie: ${esc(o.item.opcje[o.item.poprawna])}</p>
+      ${q.x?`<p style="color:var(--muted)">${esc(q.x)}</p>`:''}
+      <p class="lnk">${q.r} · zadanie ${q.n} · ${tematNazwa(q.t)}</p>
+    </div>`;
+  }).join('');
+
+  const kosz = Math.min(90, Math.floor(proc/10)*10);
+  stat(`biblijny/test-koniec/pytan-${total}/wynik-${kosz}-${kosz===90?100:kosz+9}-proc`, 'Biblijny: ukończenie testu');
+
+  state.blednePula = zle.map(o=>o.item.ref);
+  show('result');
+}
+
+/* ---------- podpięcie ---------- */
+document.getElementById('start').onclick = ()=>{
+  const pool = shuffle(matching().slice());
+  const lista = state.ile===0 ? pool : pool.slice(0, state.ile);
+  const tem = Object.keys(state.tem).filter(k=>state.tem[k]).join('') || 'brak';
+  stat(`biblijny/test-start/tematy-${tem}/pytan-${lista.length}`, 'Biblijny: rozpoczęcie testu');
+  startQuiz(lista);
+};
+document.getElementById('check').onclick = checkAnswer;
+document.getElementById('next').onclick = nextQ;
+document.getElementById('quit').onclick = ()=>{
+  if(state.odp.length) finish(); else { stopZegar(); show('setup'); }
+};
+document.getElementById('again').onclick = ()=>show('setup');
+document.getElementById('redo').onclick = ()=>startQuiz(shuffle(state.blednePula.slice()));
+
+buildFilters();
+</script>
+</body>
+</html>
