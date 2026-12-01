@@ -120,9 +120,15 @@ a{color:var(--accent)}
 <!-- ============ EKRAN STARTOWY ============ -->
 <section id="setup">
   <h1>Z Dobrą Nowiną przez życie – przypowieści ewangeliczne</h1>
-  <p class="sub">Biblijny Konkurs Tematyczny 2026/2027 · trening przed etapem szkolnym (18 listopada 2026, 60 minut) · <span id="cAll"></span> zadań · pytania i odpowiedzi w losowej kolejności</p>
+  <p class="sub">Biblijny Konkurs Tematyczny 2026/2027 · trening przed <span id="sEtap"></span> · <span id="cAll"></span> zadań · pytania i odpowiedzi w losowej kolejności</p>
 
   <div class="card">
+    <fieldset>
+      <legend>Etap</legend>
+      <div class="opts" id="fEtap"></div>
+      <p class="count" id="etapInfo"></p>
+    </fieldset>
+
     <fieldset>
       <legend>Tematy</legend>
       <div class="opts" id="fTem"></div>
@@ -137,7 +143,7 @@ a{color:var(--accent)}
     <fieldset>
       <legend>Liczba pytań</legend>
       <div class="opts" id="fIle"></div>
-      <p class="count">Na etapie szkolnym w latach 2024/2025 i 2025/2026 było 40 punktów do zdobycia w 60 minut.</p>
+      <p class="count">W poprzednich edycjach arkusze etapu szkolnego i rejonowego miały po 40 zadań (40 pkt) na 60 minut.</p>
     </fieldset>
 
     <fieldset>
@@ -154,7 +160,7 @@ a{color:var(--accent)}
   </div>
 
   <details class="card" style="padding:14px 20px">
-    <summary style="cursor:pointer;font-weight:600">Zakres etapu szkolnego: 43 przypowieści (Biblia Tysiąclecia, wyd. V)</summary>
+    <summary style="cursor:pointer;font-weight:600" id="zakresTyt"></summary>
     <p class="count" style="margin:10px 0 6px"><b>Ewangelia wg św. Mateusza</b></p>
     <ol class="scope">
       <li>O budowie domu (7,24-27)</li><li>O siewcy z wyjaśnieniem (13,1-23)</li><li>O chwaście z wyjaśnieniem (13,24-30.36-43)</li><li>O ziarnku gorczycy i zaczynie (13,31-35)</li><li>O skarbie i perle (13,44-46)</li><li>O sieci (13,47-52)</li><li>O zabłąkanej owcy (18,12-14)</li><li>O nielitościwym dłużniku (18,23-35)</li><li>O robotnikach w winnicy (20,1-16)</li><li>O dwóch synach (21,28-32)</li><li>O przewrotnych rolnikach (21,33-46)</li><li>O uczcie królewskiej (22,1-14)</li><li>O wiernym i niewiernym słudze (24,45-51)</li><li>O pannach roztropnych i nierozsądnych (25,1-13)</li><li>O talentach (25,14-30)</li><li>O Sądzie Ostatecznym (25,31-46)</li>
@@ -167,7 +173,12 @@ a{color:var(--accent)}
     <ol class="scope">
       <li>O łatach i winie w bukłakach (5,36-39)</li><li>O budowie domu (6,46-49)</li><li>O wierzycielu i dłużnikach (7,41-43)</li><li>O siewcy z wyjaśnieniem (8,4-15)</li><li>O miłosiernym Samarytaninie (10,30-37)</li><li>O natrętnym przyjacielu (11,5-8)</li><li>O bogatym głupcu (12,13-21)</li><li>O słudze wiernym i niewiernym (12,35-48)</li><li>O nieurodzajnym drzewie figowym (13,6-9)</li><li>O ziarnku gorczycy i zaczynie (13,18-21)</li><li>O miejscach na uczcie (14,7-11)</li><li>O uczcie (14,15-24)</li><li>O zaginionej owcy (15,1-7)</li><li>O zgubionej drachmie (15,8-10)</li><li>O synu marnotrawnym (15,11-32)</li><li>O obrotnym rządcy (16,1-8)</li><li>O bogaczu i ubogim Łazarzu (16,19-31)</li><li>O sędzim i wdowie (18,1-8)</li><li>O faryzeuszu i celniku (18,9-14)</li><li>O minach (19,11-27)</li><li>O przewrotnych rolnikach (20,9-19)</li>
     </ol>
-    <p class="count" style="margin:10px 0 0">Na etapie rejonowym dochodzą przypisy i Słownik z Biblii Tysiąclecia, J 10,1-21 i J 15,1-11 oraz lektura: A. Jankowski OSB, <i>Królestwo Boże w przypowieściach</i>, s. 7-40.</p>
+    <p class="count" style="margin:10px 0 6px"><b>Ewangelia wg św. Jana</b> (od etapu rejonowego)</p>
+    <ol class="scope">
+      <li>O Dobrym Pasterzu (10,1-21)</li><li>O krzewie winnym i latoroślach (15,1-11)</li>
+    </ol>
+    <p class="count" style="margin:10px 0 0">Na etapie rejonowym obowiązują wszystkie 43 przypowieści z etapu szkolnego oraz dwa teksty z Ewangelii św. Jana, przypisy i Słownik z Biblii Tysiąclecia, a także lektura: A. Jankowski OSB, <i>Królestwo Boże w przypowieściach</i>, Pallottinum 1981, s. 7-40.</p>
+    <p class="count" style="margin:6px 0 0"><b>Czego ten test nie obejmuje:</b> pytań z lektury Jankowskiego (w arkuszach rejonowych było ich zwykle 8–9 z 40). Zadania z tematu „Realia i słownictwo” opierają się na ogólnej wiedzy o realiach biblijnych. Warto je porównać z przypisami i Słownikiem w Biblii Tysiąclecia.</p>
   </details>
 </section>
 
@@ -217,15 +228,39 @@ Strona konkursu: <a href="https://kuratorium.krakow.pl/biblijny-konkurs-tematycz
 </div>
 
 <script src="dane-szkolny.js"></script>
+<script src="dane-rejonowy.js"></script>
 <script>
-const DB = D_SZKOLNY;
+const DB = D_SZKOLNY.concat(D_REJONOWY);
 const TEMATY = {
   1:'Ewangelia wg św. Mateusza',
   2:'Ewangelia wg św. Marka',
   3:'Ewangelia wg św. Łukasza',
   4:'Przegląd, porównania, słownictwo',
-  5:'Ewangelia wg św. Jana (etap rejonowy)'
+  5:'Ewangelia wg św. Jana',
+  6:'Realia i słownictwo (przypisy, Słownik)'
 };
+const ETAPY = {
+  szkolny:{ etykieta:'Etap szkolny (18.11.2026)', przed:'etapem szkolnym (18 listopada 2026, 60 minut)',
+    tematy:[1,2,3,4], prog:0.75, zakres:'Zakres etapu szkolnego: 43 przypowieści (Biblia Tysiąclecia, wyd. V)',
+    info:'43 przypowieści z Ewangelii św. Mateusza, św. Marka i św. Łukasza.',
+    progTxt:'do etapu rejonowego kwalifikuje min. 75% punktów możliwych do uzyskania (regulamin 2026/2027; przy 40 pkt to 30 pkt).' },
+  rejonowy:{ etykieta:'Etap rejonowy (21.01.2027)', przed:'etapem rejonowym (21 stycznia 2027, 60 minut)',
+    tematy:[1,2,3,4,5,6], prog:0.80, zakres:'Zakres etapu rejonowego: 45 przypowieści, przypisy, Słownik i lektura',
+    info:'Cały materiał etapu szkolnego, J 10,1-21 i J 15,1-11, przypisy i Słownik oraz dodatkowe, trudniejsze zadania (oznaczone „poziom rejonowy”). Nie ma tu pytań z lektury Jankowskiego.',
+    progTxt:'do etapu wojewódzkiego kwalifikuje min. 80% punktów możliwych do uzyskania (regulamin 2026/2027; przy 40 pkt to 32 pkt).' }
+};
+function etapStartowy(){
+  try{
+    const p = new URLSearchParams(location.search).get('etap');
+    if(p && ETAPY[p]) return p;
+  }catch(e){}
+  return Date.now() > new Date('2026-11-18T12:00:00').getTime() ? 'rejonowy' : 'szkolny';
+}
+function wEtapie(q){
+  const E = ETAPY[state.etap];
+  return E.tematy.includes(q.t) && (state.etap==='rejonowy' || !q.e);
+}
+function pula(){ return DB.filter(wEtapie); }
 const RODZAJE = {abcd:'Wybór jednej odpowiedzi (a–d)', pf:'Prawda / fałsz'};
 const LTR = 'abcdefgh'.split('');
 const PF = ['prawda','fałsz'];
@@ -234,7 +269,8 @@ function tematNazwa(t){ return TEMATY[t]; }
 function rodzaj(q){ return q.pf ? 'pf' : 'abcd'; }
 
 const state = {
-  tem:{1:true,2:true,3:true,4:true,5:false},
+  etap:'szkolny',
+  tem:{1:true,2:true,3:true,4:true,5:true,6:true},
   rodz:{abcd:true, pf:true},
   ile:20,
   tryb:'nat',          // 'nat' = sprawdzanie od razu, 'koniec' = wynik na końcu
@@ -252,6 +288,18 @@ function chip(box, val, label, group, type){
   return l.querySelector('input');
 }
 function buildFilters(){
+  state.etap = etapStartowy();
+  const eb = document.getElementById('fEtap');
+  Object.keys(ETAPY).forEach(v=>{
+    const i = chip(eb, v, ETAPY[v].etykieta, 'etap', 'radio');
+    i.checked = state.etap===v;
+    i.onchange = ()=>{
+      state.etap=v;
+      Object.keys(state.tem).forEach(k=>{ state.tem[k]=true; document.getElementById('tem_'+k).checked=true; });
+      refresh();
+    };
+  });
+
   const tb0 = document.getElementById('fTem');
   Object.keys(TEMATY).forEach(v=>{
     const i = chip(tb0, v, `${TEMATY[v]} <span class="count" id="cnt_${v}"></span>`, 'tem', 'checkbox');
@@ -259,7 +307,7 @@ function buildFilters(){
     i.onchange = ()=>{ state.tem[v]=i.checked; refresh(); };
   });
   const setAll = val => {
-    Object.keys(state.tem).forEach(k=>{ state.tem[k]=val; document.getElementById('tem_'+k).checked=val; });
+    ETAPY[state.etap].tematy.forEach(k=>{ state.tem[k]=val; document.getElementById('tem_'+k).checked=val; });
     refresh();
   };
   document.getElementById('temAll').onclick = ()=>setAll(true);
@@ -267,8 +315,7 @@ function buildFilters(){
 
   const rb = document.getElementById('fRodz');
   Object.keys(RODZAJE).forEach(v=>{
-    const n = DB.filter(q=>rodzaj(q)===v).length;
-    const i = chip(rb, v, `${RODZAJE[v]} <span class="count">(${n})</span>`, 'rodz', 'checkbox');
+    const i = chip(rb, v, `${RODZAJE[v]} <span class="count" id="cntr_${v}"></span>`, 'rodz', 'checkbox');
     i.checked = state.rodz[v];
     i.onchange = ()=>{ state.rodz[v]=i.checked; refresh(); };
   });
@@ -288,16 +335,25 @@ function buildFilters(){
   const cz = chip(document.getElementById('fCzas'), 'tak', 'Limit czasu (1,5 min na zadanie, 40 zadań = 60 min)', 'czas', 'checkbox');
   cz.onchange = ()=>{ state.czas=cz.checked; refresh(); };
 
-  document.getElementById('cAll').textContent = DB.length;
   refresh();
 }
 function matching(){
-  return DB.filter(q => state.tem[q.t] && state.rodz[rodzaj(q)]);
+  return pula().filter(q => state.tem[q.t] && state.rodz[rodzaj(q)]);
 }
 function refresh(){
+  const E = ETAPY[state.etap], P = pula();
+  document.getElementById('sEtap').textContent = E.przed;
+  document.getElementById('etapInfo').textContent = E.info;
+  document.getElementById('zakresTyt').textContent = E.zakres;
+  document.getElementById('cAll').textContent = P.length;
   Object.keys(TEMATY).forEach(v=>{
-    const n = DB.filter(q=>q.t==v && state.rodz[rodzaj(q)]).length;
+    const widoczny = E.tematy.includes(+v);
+    document.getElementById('tem_'+v).closest('.chip').style.display = widoczny ? '' : 'none';
+    const n = P.filter(q=>q.t==v && state.rodz[rodzaj(q)]).length;
     document.getElementById('cnt_'+v).textContent = `(${n})`;
+  });
+  Object.keys(RODZAJE).forEach(v=>{
+    document.getElementById('cntr_'+v).textContent = `(${P.filter(q=>rodzaj(q)===v).length})`;
   });
   document.querySelectorAll('.chip').forEach(l=>{
     l.classList.toggle('on', l.querySelector('input').checked);
@@ -358,6 +414,7 @@ function render(){
   document.getElementById('qTags').innerHTML =
     `<span class="tag">${tematNazwa(q.t)}</span>`+
     (q.pf ? `<span class="tag tem">prawda / fałsz</span>` : '')+
+    (q.e ? `<span class="tag tem">poziom rejonowy</span>` : '')+
     `<span class="tag ref" id="qRef" style="display:none">${q.r}</span>`;
 
   const qt = document.getElementById('qText');
@@ -436,8 +493,8 @@ function finish(poCzasie){
   document.getElementById('rScore').innerHTML = `${pkt} / ${total} <small>= ${proc}%</small>`;
   document.getElementById('rNote').textContent =
     (poCzasie ? 'Koniec czasu. ' : '') +
-    (pkt/total>=0.75 ? 'Powyżej progu: ' : 'Poniżej progu: ') +
-    'do etapu rejonowego kwalifikuje min. 75% punktów możliwych do uzyskania (regulamin 2026/2027; przy 40 pkt to 30 pkt).';
+    (pkt/total>=ETAPY[state.etap].prog ? 'Powyżej progu: ' : 'Poniżej progu: ') +
+    ETAPY[state.etap].progTxt;
 
   const grupy = {};
   state.odp.forEach(o=>{
@@ -467,7 +524,7 @@ function finish(poCzasie){
   }).join('');
 
   const kosz = Math.min(90, Math.floor(proc/10)*10);
-  stat(`biblijny/test-koniec/pytan-${total}/wynik-${kosz}-${kosz===90?100:kosz+9}-proc`, 'Biblijny: ukończenie testu');
+  stat(`biblijny/test-koniec/${state.etap}/pytan-${total}/wynik-${kosz}-${kosz===90?100:kosz+9}-proc`, 'Biblijny: ukończenie testu');
 
   state.blednePula = zle.map(o=>o.item.ref);
   show('result');
@@ -477,8 +534,8 @@ function finish(poCzasie){
 document.getElementById('start').onclick = ()=>{
   const pool = shuffle(matching().slice());
   const lista = state.ile===0 ? pool : pool.slice(0, state.ile);
-  const tem = Object.keys(state.tem).filter(k=>state.tem[k]).join('') || 'brak';
-  stat(`biblijny/test-start/tematy-${tem}/pytan-${lista.length}`, 'Biblijny: rozpoczęcie testu');
+  const tem = ETAPY[state.etap].tematy.filter(k=>state.tem[k]).join('') || 'brak';
+  stat(`biblijny/test-start/${state.etap}/tematy-${tem}/pytan-${lista.length}`, 'Biblijny: rozpoczęcie testu');
   startQuiz(lista);
 };
 document.getElementById('check').onclick = checkAnswer;
